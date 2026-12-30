@@ -13,6 +13,11 @@ Catalog Description: *Basic subject on matrix theory and linear algebra, emphasi
 
 **Detailed lecture notes are posted on Canvas (accessible only to registered students).**
 
+## Notebooks
+
+* [`notes/`](notes/README.md): the course notebooks, numbered 01–50 in lecture order, each in [Python](notes/python) and in the original [Julia](notes/julia).
+* [`strang-ocw/`](strang-ocw/README.md): Juan Klopper's Python notebooks, numbered 01–38, for Prof. Strang's older OpenCourseWare lectures.
+
 ## Lecture Material and Summaries
 
 ### Lecture 1 (Mon Feb 3 2025)
