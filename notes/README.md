@@ -4,7 +4,7 @@ The numbers follow the order of the topics in the [Spring 2025 lectures](../READ
 Each notebook exists twice, with the same number:
 
 * [`python/`](python): the Python translation (NumPy, SciPy, SymPy, Matplotlib), saved with its outputs.
-* [`julia/`](julia): the original Julia notebook, renamed (in 38 and 50, a link to another notebook was updated to its new name). Many were written for old Julia versions (0.6 and later).
+* [`julia/`](julia): the original Julia notebook, renamed (in 38 and 50, a link to another notebook was updated to its new name). 17 of them were updated to run on Julia 1.12; see [below](#running-the-julia-notebooks).
 
 The lecture ranges are approximate; a few notebooks cover topics from other semesters.
 
@@ -110,10 +110,16 @@ pip install numpy scipy sympy matplotlib ipywidgets networkx pillow threadpoolct
 
 ## Running the Julia notebooks
 
-All 50 were run on Julia 1.12, unchanged:
+All 50 run on Julia 1.12.
 
-* 33 work: 02–04, 09–12, 14, 15, 17–25, 29–34, 36–38, 42 and 46–50.
-* 17 stop with errors in some cells: 01, 05–08, 13, 16, 26–28, 35, 39–41 and 43–45. Most use functions that Julia or its packages have since removed or moved (`eye`, `linspace`, `eig`, `chol`, …); 39, 40 and 43 also load pictures from links that no longer work.
+* 33 needed no changes: 02–04, 09–12, 14, 15, 17–25, 29–34, 36–38, 42 and 46–50.
+* 17 were written for older versions (mostly Julia 0.5–0.6, from 2017–18) and have been updated and re-run: 01, 05–08, 13, 16, 26–28, 35, 39–41 and 43–45. The changes are small:
+  * functions that Julia has since moved or renamed: `using LinearAlgebra` and `using Statistics` where needed, `eye` → `Matrix(1.0I, n, n)`, `linspace` → `range`, `eig` → `eigen`, `chol` → `cholesky`, `lufact` → `lu`, `round(x, 2)` → `round(x, digits=2)`
+  * newer versions of packages: Flux (05), SymPy (07, 27), JuMP (35), and MLDatasets for the MNIST digits (44)
+  * picture links that no longer worked (39, 40, 43)
+  * two small mistakes at the end of 40: the column ranges `5:-1:1`, and `n(n-1)/2` without a `*`
+* To install the packages used by those 17: `using Pkg; Pkg.add(["IJulia", "PyPlot", "Interact", "WebIO", "Plots", "PlotlyBase", "PlotlyKaleido", "Symbolics", "SymPy", "Images", "ImageMagick", "FileIO", "Flux", "MLDatasets", "ForwardDiff", "JuMP", "Ipopt"])`
+* The cells that raise an error on purpose are in 01, 03, 08, 13, 18 and 22.
 
 ## About the translation
 
